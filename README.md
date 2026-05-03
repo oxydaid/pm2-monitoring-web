@@ -103,8 +103,6 @@ Untuk detail pengembangan dan API, buka file di repository.
 
 ---
 
-Jika Anda ingin saya menambahkan file `assets/image.png` sebenarnya (bukan data-URI), saya bisa membuat placeholder PNG di folder `assets/` dan memperbarui referensinya.
-
 ## Lisensi 📄
 
 Lihat file LICENSE untuk detail.
