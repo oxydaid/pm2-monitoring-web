@@ -1,19 +1,10 @@
-import pm2 from 'pm2';
+import { getPM2 } from '../../lib/pm2Client';
 
 export async function GET() {
-  return new Promise((resolve) => {
-    pm2.connect((err) => {
-      if (err) {
-        const systemInfo = {
-          node: process.version,
-          pm2: 'Unknown',
-          serverUptime: Math.floor(process.uptime())
-        };
-        resolve(new Response(JSON.stringify(systemInfo), { headers: { 'Content-Type': 'application/json' } }));
-        return;
-      }
+  try {
+    const pm2 = await getPM2();
+    return new Promise((resolve) => {
       pm2.getVersion((errVersion, pmVersion) => {
-        pm2.disconnect();
         const systemInfo = {
           node: process.version,
           pm2: pmVersion || 'Unknown',
@@ -22,5 +13,12 @@ export async function GET() {
         resolve(new Response(JSON.stringify(systemInfo), { headers: { 'Content-Type': 'application/json' } }));
       });
     });
-  });
+  } catch (err) {
+    const systemInfo = {
+      node: process.version,
+      pm2: 'Unknown',
+      serverUptime: Math.floor(process.uptime())
+    };
+    return new Response(JSON.stringify(systemInfo), { headers: { 'Content-Type': 'application/json' } });
+  }
 }

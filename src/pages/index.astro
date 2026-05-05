@@ -8,45 +8,81 @@ import '../input.css';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PM2 Web Monitoring Lokal</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      @keyframes float-slow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+
+      @keyframes pulse-ring {
+        0% { transform: scale(0.95); opacity: 0.45; }
+        70% { transform: scale(1.15); opacity: 0; }
+        100% { transform: scale(1.15); opacity: 0; }
+      }
+
+      @keyframes shimmer-slide {
+        0% { transform: translateX(-120%); }
+        100% { transform: translateX(120%); }
+      }
+
+      .stat-float {
+        animation: float-slow 6s ease-in-out infinite;
+      }
+
+      .stat-pulse-ring {
+        animation: pulse-ring 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+      .stat-shimmer::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%);
+        transform: translateX(-120%);
+        animation: shimmer-slide 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+    </style>
   </head>
   <body class="bg-gray-950 text-gray-200 font-sans h-screen flex overflow-hidden antialiased">
     <!-- original index.html body content (kept identical) -->
     <!-- Sidebar, main content and widgets copied from original index.html -->
     <!-- For brevity this file includes the original HTML body; JS resides in /main.js -->
 
-    <aside id="sidebar" class="bg-gray-900 w-64 border-r border-gray-800 flex flex-col transition-transform duration-300 absolute md:relative z-20 h-full -translate-x-full md:translate-x-0">
-      <div class="h-16 flex items-center px-6 border-b border-gray-800 justify-between">
+    <aside id="sidebar" class="relative w-64 border-r border-white/10 bg-white/5 backdrop-blur-2xl flex flex-col transition-transform duration-300 absolute md:relative z-20 h-full -translate-x-full md:translate-x-0 shadow-2xl shadow-black/25">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-sky-400/5 pointer-events-none"></div>
+      <div class="relative h-16 flex items-center px-6 border-b border-white/10 justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-blue-600/20">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-white bg-gradient-to-br from-sky-500 to-cyan-400 shadow-lg shadow-sky-500/20 ring-1 ring-white/15">
             P
           </div>
           <span class="text-lg font-bold text-white tracking-wide">PM2 Monitor</span>
         </div>
-        <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white">
+        <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
-      <nav class="flex-1 overflow-y-auto py-4">
+      <nav class="relative z-10 flex-1 overflow-y-auto py-4">
         <ul class="space-y-1 px-3">
           <li>
-            <a href="/" class="flex items-center gap-3 px-3 py-2.5 bg-blue-600/10 text-blue-400 rounded-lg font-medium">Dasbor</a>
+            <a href="/" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-cyan-200 bg-white/8 border border-cyan-400/20 shadow-inner shadow-black/10">Dasbor</a>
           </li>
           <li>
-            <a href="/logs" class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-gray-200 hover:bg-gray-800 rounded-lg transition-colors">Log Sistem</a>
+            <a href="/logs" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:text-white hover:bg-white/7 rounded-xl border border-transparent hover:border-white/10 transition-colors">Log Sistem</a>
           </li>
           <li>
-            <a href="/settings" class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-gray-200 hover:bg-gray-800 rounded-lg transition-colors">Pengaturan</a>
+            <a href="/settings" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:text-white hover:bg-white/7 rounded-xl border border-transparent hover:border-white/10 transition-colors">Pengaturan</a>
           </li>
         </ul>
       </nav>
-      <div class="p-4 border-t border-gray-800">
-        <div class="text-xs text-gray-500 flex justify-between items-center">
+      <div class="relative z-10 p-4 border-t border-white/10 bg-black/10">
+        <div class="text-xs text-gray-400 flex justify-between items-center">
           <span>Versi PM2</span>
-          <span class="text-gray-300 font-mono" id="pm2-version">v...</span>
+          <span class="text-white/90 font-mono" id="pm2-version">v...</span>
         </div>
-        <div class="text-xs text-gray-500 flex justify-between items-center mt-2">
+        <div class="text-xs text-gray-400 flex justify-between items-center mt-2">
           <span>Node.js</span>
-          <span class="text-gray-300 font-mono" id="node-version">v...</span>
+          <span class="text-white/90 font-mono" id="node-version">v...</span>
         </div>
       </div>
     </aside>
@@ -54,42 +90,126 @@ import '../input.css';
     <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-10 hidden md:hidden"></div>
 
     <main class="flex-1 flex flex-col h-full overflow-hidden relative">
-      <header class="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm z-10">
+      <header class="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-white/10 bg-white/5 backdrop-blur-2xl z-10 shadow-lg shadow-black/10">
         <div class="flex items-center gap-4">
-          <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white">
+          <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white transition-colors rounded-lg bg-white/5 border border-white/10 p-2">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
           </button>
-          <h1 class="text-xl font-semibold text-white">Ringkasan Sistem</h1>
+          <div>
+            <h1 class="text-xl font-semibold text-white">Ringkasan Sistem</h1>
+            <p class="text-xs text-gray-400 mt-0.5">Monitoring PM2 secara real-time</p>
+          </div>
         </div>
         <div class="flex items-center gap-4">
-          <div class="hidden sm:flex items-center gap-2 text-sm text-gray-400 bg-gray-800 px-3 py-1.5 rounded-full border border-gray-700">
+          <div class="hidden sm:flex items-center gap-2 text-sm text-gray-300 bg-white/5 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-xl shadow-inner shadow-black/10">
             <div class="w-2 h-2 rounded-full bg-green-500"></div>
             Server Terhubung
           </div>
-          <button class="text-gray-400 hover:text-white transition-colors bg-gray-800 p-2 rounded-lg border border-gray-700">
+          <button class="text-gray-300 hover:text-white transition-colors bg-white/5 p-2 rounded-xl border border-white/10 backdrop-blur-xl shadow-inner shadow-black/10">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
           </button>
         </div>
       </header>
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 pb-20 sm:pb-6">
-        <!-- Widgets and table (kept from original) -->
-        <!-- For brevity, reuse the static HTML markup from the original index.html -->
-        <!-- The dynamic behavior is provided by /main.js which calls the new /api endpoints. -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <!-- ... widgets (omitted in this snippet for brevity) ... -->
-        </div>
-        <div class="bg-gray-900 border border-gray-800 rounded-xl shadow-sm flex flex-col">
-          <div class="p-5 border-b border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 class="text-lg font-semibold text-white">Daftar Proses</h2>
-            <div class="flex items-center gap-2">
-              <div class="relative">
-                <input type="text" placeholder="Cari proses..." class="bg-gray-800 text-sm text-white rounded-lg pl-9 pr-4 py-2 border border-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 w-full sm:w-64 placeholder-gray-500">
+          <div class="relative overflow-hidden rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/10 via-gray-900 to-gray-900 p-5 shadow-lg shadow-blue-950/20 transition-transform duration-300 hover:-translate-y-1 stat-shimmer">
+            <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-blue-500/20 blur-2xl"></div>
+            <div class="absolute bottom-0 left-0 h-20 w-20 rounded-full bg-cyan-500/10 blur-2xl stat-pulse-ring"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-blue-100/70">Total Proses</p>
+                  <h3 class="mt-1 text-3xl font-bold text-white stat-float" id="stat-total">0</h3>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300 ring-1 ring-blue-400/20">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center gap-3 text-sm text-blue-100/70">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 ring-1 ring-white/10">
+                  <span class="h-2 w-2 rounded-full bg-blue-300"></span>
+                  <span id="stat-online">0</span> Online
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 ring-1 ring-white/10">
+                  <span class="h-2 w-2 rounded-full bg-red-400"></span>
+                  <span id="stat-stopped">0</span> Berhenti
+                </span>
               </div>
             </div>
           </div>
 
-          <div class="overflow-x-auto">
+          <div class="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-500/10 via-gray-900 to-gray-900 p-5 shadow-lg shadow-purple-950/20 transition-transform duration-300 hover:-translate-y-1 stat-shimmer">
+            <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-purple-500/20 blur-2xl"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-purple-100/70">Penggunaan CPU</p>
+                  <h3 class="mt-1 text-3xl font-bold text-white" id="stat-cpu">0%</h3>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-300 ring-1 ring-purple-400/20">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m14-6h2m-2 6h2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                </div>
+              </div>
+              <div class="mt-4 h-2 rounded-full bg-white/5 ring-1 ring-white/10 overflow-hidden">
+                <div id="bar-cpu" class="h-full rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-400 shadow-[0_0_18px_rgba(168,85,247,0.45)] transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-gray-900 to-gray-900 p-5 shadow-lg shadow-emerald-950/20 transition-transform duration-300 hover:-translate-y-1 stat-shimmer">
+            <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-emerald-500/20 blur-2xl"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-emerald-100/70">Penggunaan Memori</p>
+                  <h3 class="mt-1 text-3xl font-bold text-white" id="stat-ram">0 MB</h3>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/20">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                </div>
+              </div>
+              <div class="mt-4 h-2 rounded-full bg-white/5 ring-1 ring-white/10 overflow-hidden">
+                <div id="bar-ram" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 shadow-[0_0_18px_rgba(16,185,129,0.45)] transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative overflow-hidden rounded-2xl border border-orange-500/20 bg-gradient-to-br from-orange-500/10 via-gray-900 to-gray-900 p-5 shadow-lg shadow-orange-950/20 transition-transform duration-300 hover:-translate-y-1 stat-shimmer">
+            <div class="absolute -left-6 -bottom-8 h-28 w-28 rounded-full bg-orange-500/20 blur-2xl"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-orange-100/70">Waktu Aktif Server</p>
+                  <h3 class="mt-1 text-3xl font-bold text-white stat-float" id="server-uptime">0s</h3>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-300 ring-1 ring-orange-400/20">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+              </div>
+              <div class="mt-4 text-sm text-orange-100/70 flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_14px_rgba(251,146,60,0.8)]"></span>
+                <span>Statistik server aktif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl shadow-black/20 backdrop-blur-2xl flex flex-col">
+          <div class="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-cyan-400/5 pointer-events-none"></div>
+          <div class="relative z-10 p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-semibold text-white">Daftar Proses</h2>
+              <p class="text-sm text-gray-400 mt-1">Panel monitoring dengan tampilan glass yang konsisten</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="relative">
+                <input type="text" placeholder="Cari proses..." class="bg-white/5 text-sm text-white rounded-xl pl-9 pr-4 py-2.5 border border-white/10 focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/30 w-full sm:w-64 placeholder-gray-500 backdrop-blur-xl shadow-inner shadow-black/10">
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 overflow-x-auto">
             <table class="w-full text-left border-collapse whitespace-nowrap">
               <thead>
                 <tr class="bg-gray-850/50 text-gray-400 text-xs uppercase tracking-wider border-b border-gray-800">
@@ -103,7 +223,7 @@ import '../input.css';
                   <th class="px-6 py-4 font-medium text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="process-list" class="text-sm divide-y divide-gray-800/60"></tbody>
+              <tbody id="process-list" class="text-sm divide-y divide-white/5"></tbody>
             </table>
           </div>
         </div>

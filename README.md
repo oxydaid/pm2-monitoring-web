@@ -78,11 +78,11 @@ Antarmuka web sederhana untuk memantau proses PM2: status, detail proses, serta 
 - `src/pages/logs.astro` — viewer log
 - `src/pages/settings.astro` — halaman pengaturan
 - `src/pages/api/` — backend API Astro
-- `ecosystem.config.js` — konfigurasi PM2
+- `ecosystem.config.cjs` — konfigurasi PM2
 
 ## Konfigurasi PM2 ⚙️
 
-Contoh file `ecosystem.config.js` dapat digunakan untuk menjalankan hasil build Astro melalui PM2. Pastikan build sudah dijalankan terlebih dahulu agar `dist/server/entry.mjs` tersedia.
+Contoh file `ecosystem.config.cjs` dapat digunakan untuk menjalankan hasil build Astro melalui PM2. Pastikan build sudah dijalankan terlebih dahulu agar `dist/server/entry.mjs` tersedia.
 
 ## Troubleshooting 🩹
 

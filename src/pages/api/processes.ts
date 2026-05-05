@@ -1,14 +1,10 @@
-import pm2 from 'pm2';
+import { getPM2 } from '../../lib/pm2Client';
 
 export async function GET() {
-  return new Promise((resolve) => {
-    pm2.connect((err) => {
-      if (err) {
-        resolve(new Response(JSON.stringify({ error: err.message }), { status: 500, headers: { 'Content-Type': 'application/json' } }));
-        return;
-      }
+  try {
+    const pm2 = await getPM2();
+    return new Promise((resolve) => {
       pm2.list((errList, list) => {
-        pm2.disconnect();
         if (errList) {
           resolve(new Response(JSON.stringify({ error: errList.message }), { status: 500, headers: { 'Content-Type': 'application/json' } }));
           return;
@@ -26,5 +22,7 @@ export async function GET() {
         resolve(new Response(JSON.stringify(formatted), { headers: { 'Content-Type': 'application/json' } }));
       });
     });
-  });
+  } catch (err: any) {
+    return new Response(JSON.stringify({ error: err.message }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+  }
 }

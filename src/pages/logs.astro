@@ -8,24 +8,32 @@ import '../input.css';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PM2 Web Monitoring - Log Sistem</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      .glass-surface {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      }
+    </style>
   </head>
   <body class="bg-gray-950 text-gray-200 font-sans h-screen flex overflow-hidden antialiased">
-    <!-- Reuse sidebar from index for consistency -->
-    <aside id="sidebar" class="bg-gray-900 w-64 border-r border-gray-800 flex flex-col transition-transform duration-300 absolute md:relative z-20 h-full -translate-x-full md:translate-x-0">
-      <div class="h-16 flex items-center px-6 border-b border-gray-800 justify-between">
+    <aside id="sidebar" class="relative w-64 border-r border-white/10 bg-white/5 backdrop-blur-2xl flex flex-col transition-transform duration-300 absolute md:relative z-20 h-full -translate-x-full md:translate-x-0 shadow-2xl shadow-black/25">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-sky-400/5 pointer-events-none"></div>
+      <div class="relative h-16 flex items-center px-6 border-b border-white/10 justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-blue-600/20">P</div>
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-white bg-gradient-to-br from-sky-500 to-cyan-400 shadow-lg shadow-sky-500/20 ring-1 ring-white/15">P</div>
           <span class="text-lg font-bold text-white tracking-wide">PM2 Monitor</span>
         </div>
-        <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white">
+        <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
-      <nav class="flex-1 overflow-y-auto py-4">
+      <nav class="relative z-10 flex-1 overflow-y-auto py-4">
         <ul class="space-y-1 px-3">
-          <li><a href="/" class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-gray-200 hover:bg-gray-800 rounded-lg transition-colors">Dasbor</a></li>
-          <li><a href="/logs" class="flex items-center gap-3 px-3 py-2.5 bg-blue-600/10 text-blue-400 rounded-lg font-medium">Log Sistem</a></li>
-          <li><a href="/settings" class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-gray-200 hover:bg-gray-800 rounded-lg transition-colors">Pengaturan</a></li>
+          <li><a href="/" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:text-white hover:bg-white/7 rounded-xl border border-transparent hover:border-white/10 transition-colors">Dasbor</a></li>
+          <li><a href="/logs" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-cyan-200 bg-white/8 border border-cyan-400/20 shadow-inner shadow-black/10">Log Sistem</a></li>
+          <li><a href="/settings" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:text-white hover:bg-white/7 rounded-xl border border-transparent hover:border-white/10 transition-colors">Pengaturan</a></li>
         </ul>
       </nav>
     </aside>
@@ -33,13 +41,31 @@ import '../input.css';
     <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-10 hidden md:hidden"></div>
 
     <main class="flex-1 flex flex-col h-full overflow-hidden relative">
-      <header class="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm z-10">
-        <div class="flex items-center gap-4"><button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white">☰</button><h1 class="text-xl font-semibold text-white">Log Sistem PM2</h1></div>
-        <button onclick="fetchLogs()" class="flex items-center gap-2 text-sm text-gray-400 bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-lg border border-gray-700 transition">Refresh Log</button>
+      <header class="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-white/10 bg-white/5 backdrop-blur-2xl z-10 shadow-lg shadow-black/10">
+        <div class="flex items-center gap-4">
+          <button onclick="toggleSidebar()" class="md:hidden text-gray-300 hover:text-white transition-colors rounded-lg bg-white/5 border border-white/10 p-2">☰</button>
+          <div>
+            <h1 class="text-xl font-semibold text-white">Log Sistem PM2</h1>
+            <p class="text-xs text-gray-400 mt-0.5">Tampilan log dengan glass panel yang konsisten</p>
+          </div>
+        </div>
+        <button onclick="fetchLogs()" class="flex items-center gap-2 text-sm text-gray-300 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl border border-white/10 transition-colors backdrop-blur-xl shadow-inner shadow-black/10">Refresh Log</button>
       </header>
 
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-black pb-20 sm:pb-6">
-        <pre id="log-container" class="text-sm font-mono text-green-400 whitespace-pre-wrap break-words">Memuat log...</pre>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 pb-20 sm:pb-6">
+        <div class="glass-surface rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-semibold text-white">Output Log</h2>
+              <p class="text-sm text-gray-400 mt-1">Log streaming dari PM2 ditampilkan di sini</p>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1.5 text-sm text-emerald-200">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              Live view
+            </div>
+          </div>
+          <pre id="log-container" class="min-h-[60vh] rounded-xl border border-white/10 bg-black/30 p-4 text-sm font-mono text-emerald-300 whitespace-pre-wrap break-words shadow-inner shadow-black/20">Memuat log...</pre>
+        </div>
       </div>
     </main>
 
