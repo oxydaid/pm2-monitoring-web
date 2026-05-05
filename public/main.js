@@ -10,6 +10,10 @@ const statusConfig = {
 };
 
 const tbody = document.getElementById('process-list');
+const logContainer = document.getElementById('log-container');
+const serverIpInput = document.getElementById('server-ip');
+const serverPortInput = document.getElementById('server-port');
+const refreshIntervalInput = document.getElementById('refresh-interval');
 
 async function fetchSystemInfo() {
     try {
@@ -43,6 +47,35 @@ async function fetchProcesses() {
         renderTable();
     } catch(e) {
         console.error("Failed fetching processes");
+    }
+}
+
+async function fetchLogs() {
+    if (!logContainer) return;
+
+    logContainer.textContent = 'Memuat log...';
+
+    try {
+        const res = await fetch('/api/logs');
+        const data = await res.json();
+        logContainer.textContent = data.logs || 'Tidak ada log atau PM2 belum berjalan.';
+    } catch (e) {
+        logContainer.textContent = 'Gagal memuat log dari server.';
+    }
+}
+
+async function fetchSettings() {
+    if (!serverIpInput && !serverPortInput && !refreshIntervalInput) return;
+
+    try {
+        const res = await fetch('/api/settings');
+        const data = await res.json();
+
+        if (serverIpInput && typeof data.serverIp === 'string') serverIpInput.value = data.serverIp;
+        if (serverPortInput && data.serverPort != null) serverPortInput.value = data.serverPort;
+        if (refreshIntervalInput && data.interval != null) refreshIntervalInput.value = String(data.interval);
+    } catch (e) {
+        // Keep defaults if settings cannot be loaded.
     }
 }
 
@@ -167,10 +200,47 @@ async function actionProcess(id, action) {
 
 function showToast(message) {
     const toast = document.getElementById('toast');
-    if (!toast) return;
+    if (!toast) {
+        alert(message);
+        return;
+    }
     document.getElementById('toast-message').innerText = message;
     toast.classList.remove('translate-y-20', 'opacity-0');
     setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 3000);
+}
+
+async function saveSettings() {
+    if (!serverIpInput && !serverPortInput && !refreshIntervalInput) return;
+
+    const payload = {
+        serverIp: serverIpInput ? serverIpInput.value.trim() : '',
+        serverPort: serverPortInput ? Number(serverPortInput.value) || '' : '',
+        interval: refreshIntervalInput ? Number(refreshIntervalInput.value) || 2 : 2,
+    };
+
+    try {
+        const res = await fetch('/api/settings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            showToast(`Gagal menyimpan pengaturan: ${data.error || 'Unknown error'}`);
+            return;
+        }
+
+        showToast('Pengaturan berhasil disimpan.');
+
+        if (refreshIntervalTimer) {
+            clearInterval(refreshIntervalTimer);
+            refreshIntervalTimer = setInterval(fetchProcesses, payload.interval * 1000);
+        }
+    } catch (e) {
+        showToast('Gagal menghubungi server.');
+    }
 }
 
 function toggleSidebar() {
@@ -199,5 +269,18 @@ if (tbody) {
     }
     startAutoRefresh();
 }
+
+if (serverIpInput || serverPortInput || refreshIntervalInput) {
+    fetchSettings();
+}
+
+if (logContainer) {
+    fetchLogs();
+}
+
+window.toggleSidebar = toggleSidebar;
+window.actionProcess = actionProcess;
+window.fetchLogs = fetchLogs;
+window.saveSettings = saveSettings;
 
 export { }
