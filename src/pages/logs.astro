@@ -7,8 +7,20 @@ import '../input.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PM2 Web Monitoring - Log Sistem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+      html {
+        background: #030712;
+        color-scheme: dark;
+      }
+
+      body {
+        background: #030712;
+        min-height: 100dvh;
+      }
+
       .glass-surface {
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
@@ -17,8 +29,8 @@ import '../input.css';
       }
     </style>
   </head>
-  <body class="bg-gray-950 text-gray-200 font-sans h-screen flex overflow-hidden antialiased">
-    <aside id="sidebar" class="relative w-64 border-r border-white/10 bg-white/5 backdrop-blur-2xl flex flex-col transition-transform duration-300 absolute md:relative z-20 h-full -translate-x-full md:translate-x-0 shadow-2xl shadow-black/25">
+  <body class="bg-gray-950 text-gray-200 font-sans min-h-dvh flex flex-col md:flex-row overflow-x-hidden overflow-y-auto md:overflow-hidden antialiased">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 flex w-[min(18rem,85vw)] -translate-x-full flex-col border-r border-white/10 bg-white/5 backdrop-blur-2xl transition-transform duration-300 shadow-2xl shadow-black/25 md:relative md:z-20 md:w-64 md:translate-x-0">
       <div class="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-sky-400/5 pointer-events-none"></div>
       <div class="relative h-16 flex items-center px-6 border-b border-white/10 justify-between">
         <div class="flex items-center gap-3">
@@ -38,9 +50,9 @@ import '../input.css';
       </nav>
     </aside>
 
-    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-10 hidden md:hidden"></div>
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 z-20 hidden bg-black/50 md:hidden"></div>
 
-    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+    <main class="relative flex min-w-0 flex-1 flex-col h-auto md:h-dvh overflow-hidden">
       <header class="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-white/10 bg-white/5 backdrop-blur-2xl z-10 shadow-lg shadow-black/10">
         <div class="flex items-center gap-4">
           <button onclick="toggleSidebar()" class="md:hidden text-gray-300 hover:text-white transition-colors rounded-lg bg-white/5 border border-white/10 p-2">☰</button>
