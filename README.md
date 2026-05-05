@@ -11,8 +11,11 @@ Antarmuka web sederhana untuk memantau proses PM2: status, detail proses, serta 
 ## Cepat (Quick Start) ⚡
 
 - **Install**: `pnpm install` atau `npm install`
-- **Jalankan**: `node server.js` atau `npm start`
-- **Akses**: buka http://localhost:3000
+- **Dev**: `pnpm dev`
+- **Build**: `pnpm build`
+- **Prod**: `pnpm prod`
+- **Akses dev**: buka http://localhost:4321
+- **Akses prod**: buka http://localhost:4000
 
 > [!WARNING]
 > WAJIB SATU SERVER YANG SAMA DENGAN PM2, JIKA TIDAK, DASHBOARD AKAN KOSONG
@@ -22,7 +25,7 @@ Antarmuka web sederhana untuk memantau proses PM2: status, detail proses, serta 
 - Dashboard ringkas untuk status proses PM2
 - Halaman log untuk memantau output aplikasi
 - Halaman pengaturan yang mudah dipahami
-- Server Express ringan untuk menyajikan UI dan data
+- Astro SSR dengan API routes untuk menyajikan UI dan data
 
 ## Persyaratan 📦
 
@@ -47,42 +50,44 @@ Antarmuka web sederhana untuk memantau proses PM2: status, detail proses, serta 
 2. Jalankan server lokal:
 
 	```bash
-	npm start
+	pnpm dev
 	```
 
 3. Buka browser:
 
 	```
-	http://localhost:3000
+	http://localhost:4321
 	```
 
 ## Script yang tersedia 🧰
 
-- `npm start` menjalankan server utama
-- `node server.js` alternatif manual untuk menjalankan server
+- `pnpm dev` menjalankan Astro dev server
+- `pnpm build` membangun aplikasi untuk produksi
+- `pnpm prod` menjalankan hasil build Astro dengan adapter Node pada port 4000
 
 ## Cara pakai 🧭
 
 1. Pastikan PM2 sudah menjalankan aplikasi Anda.
-2. Buka dashboard untuk melihat proses aktif.
-3. Buka halaman log untuk melihat output aplikasi.
-4. Sesuaikan pengaturan di halaman settings sesuai kebutuhan.
+2. Jalankan `pnpm dev`.
+3. Buka dashboard untuk melihat proses aktif.
+4. Buka halaman log dan settings dari navigasi samping.
 
 ## Struktur singkat 🗂️
 
-- `index.html` — UI utama
-- `logs.html` — viewer log
-- `settings.html` — halaman pengaturan
-- `server.js` — backend Express
+- `src/pages/index.astro` — UI utama
+- `src/pages/logs.astro` — viewer log
+- `src/pages/settings.astro` — halaman pengaturan
+- `src/pages/api/` — backend API Astro
 - `ecosystem.config.js` — konfigurasi PM2
 
 ## Konfigurasi PM2 ⚙️
 
-Contoh file `ecosystem.config.js` dapat digunakan sebagai referensi untuk menjalankan proses aplikasi melalui PM2. Pastikan nama proses konsisten agar tampil dengan benar di dashboard.
+Contoh file `ecosystem.config.js` dapat digunakan untuk menjalankan hasil build Astro melalui PM2. Pastikan build sudah dijalankan terlebih dahulu agar `dist/server/entry.mjs` tersedia.
 
 ## Troubleshooting 🩹
 
-- **Port 3000 sudah dipakai**: ubah port pada `server.js`, lalu restart server.
+- **Port dev sudah dipakai**: hentikan proses yang memakai `4321`, lalu jalankan ulang `pnpm dev`.
+- **Port prod sudah dipakai**: hentikan proses yang memakai `4000`, lalu jalankan ulang `pnpm prod`.
 - **PM2 tidak terdeteksi**: pastikan PM2 terpasang global dan dapat diakses dari PATH.
 - **Dashboard kosong**: pastikan ada proses PM2 yang sedang berjalan.
 

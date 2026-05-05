@@ -2,11 +2,13 @@
   "name": "pm2-gui",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "prod": "node server.js",
-    "dev": "tailwindcss -i ./src/input.css -o ./style.css --watch",
-    "build": "tailwindcss -i ./src/input.css -o ./style.css --minify"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "prod": "node -r dotenv/config ./dist/server/entry.mjs"
   },
   "keywords": [],
   "author": "",
@@ -19,7 +21,9 @@
     "pm2": "^7.0.1"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.2.4",
+    "@astrojs/node": "^10.0.6",
+    "@tailwindcss/vite": "^4.2.4",
+    "astro": "^6.2.2",
     "tailwindcss": "^4.2.4"
   }
 }
