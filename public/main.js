@@ -278,9 +278,37 @@ if (logContainer) {
     fetchLogs();
 }
 
+// Expose handlers to window for inline onclick
 window.toggleSidebar = toggleSidebar;
 window.actionProcess = actionProcess;
 window.fetchLogs = fetchLogs;
 window.saveSettings = saveSettings;
+
+// Attach event listeners for all buttons to ensure they work even if onclick timing fails
+document.addEventListener('DOMContentLoaded', () => {
+    // Attach sidebar toggle to all hamburger buttons
+    document.querySelectorAll('[data-toggle-sidebar]').forEach(btn => {
+        btn.addEventListener('click', toggleSidebar);
+    });
+
+    // Attach overlay click handler
+    const overlay = document.getElementById('sidebar-overlay');
+    if (overlay) {
+        overlay.removeEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+    }
+
+    // Attach fetch logs button
+    const fetchLogsBtn = document.querySelector('[data-fetch-logs]');
+    if (fetchLogsBtn) {
+        fetchLogsBtn.addEventListener('click', fetchLogs);
+    }
+
+    // Attach save settings button
+    const saveSettingsBtn = document.querySelector('[data-save-settings]');
+    if (saveSettingsBtn) {
+        saveSettingsBtn.addEventListener('click', saveSettings);
+    }
+});
 
 export { }

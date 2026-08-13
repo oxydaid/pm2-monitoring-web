@@ -37,7 +37,7 @@ import '../input.css';
           <div class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-white bg-gradient-to-br from-sky-500 to-cyan-400 shadow-lg shadow-sky-500/20 ring-1 ring-white/15">P</div>
           <span class="text-lg font-bold text-white tracking-wide">PM2 Monitor</span>
         </div>
-        <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white transition-colors">
+        <button onclick="toggleSidebar()" data-toggle-sidebar class="md:hidden text-gray-400 hover:text-white transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -55,13 +55,13 @@ import '../input.css';
     <main class="relative flex min-w-0 flex-1 flex-col h-auto md:h-dvh overflow-hidden">
       <header class="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-white/10 bg-white/5 backdrop-blur-2xl z-10 shadow-lg shadow-black/10">
         <div class="flex items-center gap-4">
-          <button onclick="toggleSidebar()" class="md:hidden text-gray-300 hover:text-white transition-colors rounded-lg bg-white/5 border border-white/10 p-2">☰</button>
+          <button onclick="toggleSidebar()" data-toggle-sidebar class="md:hidden text-gray-300 hover:text-white transition-colors rounded-lg bg-white/5 border border-white/10 p-2">☰</button>
           <div>
             <h1 class="text-xl font-semibold text-white">Log Sistem PM2</h1>
             <p class="text-xs text-gray-400 mt-0.5">Tampilan log dengan glass panel yang konsisten</p>
           </div>
         </div>
-        <button onclick="fetchLogs()" class="flex items-center gap-2 text-sm text-gray-300 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl border border-white/10 transition-colors backdrop-blur-xl shadow-inner shadow-black/10">Refresh Log</button>
+        <button onclick="fetchLogs()" data-fetch-logs class="flex items-center gap-2 text-sm text-gray-300 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl border border-white/10 transition-colors backdrop-blur-xl shadow-inner shadow-black/10">Refresh Log</button>
       </header>
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 pb-20 sm:pb-6">
